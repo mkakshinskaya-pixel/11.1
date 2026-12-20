@@ -10,12 +10,8 @@
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="water.js" defer></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
     <script src="script.js" defer></script>
-<base target="_blank">
-<base target="_blank">
-<base target="_blank">
-<base target="_blank">
-<base target="_blank">
 </head>
 <body>
 
@@ -85,6 +81,7 @@
         <a href="#personal" class="nav-link">Обо мне</a>
         <a href="#feedback" class="nav-link">Обратная связь</a>
         <a href="#contact" class="nav-link">Контакты</a>
+        <a href="labs.html" class="nav-link">Лабораторные</a>
     </div>
 </nav>
 
@@ -455,7 +452,7 @@
 
             <div class="bottle-field">
                 <label for="fbMessage">Сообщение</label>
-                <textarea id="fbMessage" name="message" rows="5"
+                <textarea id="fbMessage" name="message" rows="5" maxlength="500"
                           placeholder="Напишите ваше послание здесь..." required></textarea>
             </div>
 
