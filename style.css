@@ -4160,3 +4160,27 @@ body::before {
         margin-bottom: 36px !important;
     }
 }
+
+/* Сообщения об ошибках под полями формы обратной связи */
+#feedback .field-error {
+    display: block;
+    min-height: 0;
+    margin-top: 3px;
+    font-family: var(--font);
+    font-size: 12px;
+    line-height: 1.4;
+    color: #b3261e;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+#feedback .field-error.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#feedback .bottle-field input.is-invalid,
+#feedback .bottle-field textarea.is-invalid {
+    border-bottom-color: #b3261e !important;
+}
