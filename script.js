@@ -651,22 +651,59 @@ document.addEventListener('DOMContentLoaded', () => {
             bottleStatus.classList.remove('is-success', 'is-error');
             if (type) bottleStatus.classList.add(type);
         }
-        function markInvalid(input, invalid) {
+        // Показывает или скрывает сообщение об ошибке под конкретным полем.
+        function markInvalid(input, invalid, message = '') {
             if (!input) return;
+
             input.classList.toggle('is-invalid', invalid);
             input.setAttribute('aria-invalid', String(invalid));
+
+            const errorElement = document.getElementById(input.id + 'Error');
+            if (errorElement) {
+                errorElement.textContent = invalid ? message : '';
+                errorElement.classList.toggle('visible', invalid);
+            }
         }
+
+        // Проверка одного поля.
+        function validateField(input) {
+            if (!input) return false;
+
+            const value = input.value.trim();
+            let error = '';
+
+            if (input === nameInput && !value) {
+                error = 'Пожалуйста, введите ваше имя.';
+            }
+
+            if (input === emailInput) {
+                const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!value) error = 'Пожалуйста, введите email.';
+                else if (!emailRe.test(value)) error = 'Введите корректный email.';
+            }
+
+            if (input === messageInput) {
+                if (!value) error = 'Пожалуйста, напишите сообщение.';
+                else if (value.length < 5) error = 'Сообщение должно содержать минимум 5 символов.';
+            }
+
+            markInvalid(input, Boolean(error), error);
+            return !error;
+        }
+
+        // Проверка всей формы перед отправкой.
         function validateForm() {
-            let valid = true;
-            const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!nameInput.value.trim()) { markInvalid(nameInput, true); valid = false; } else markInvalid(nameInput, false);
-            if (!emailRe.test(emailInput.value.trim())) { markInvalid(emailInput, true); valid = false; } else markInvalid(emailInput, false);
-            if (messageInput.value.trim().length < 5) { markInvalid(messageInput, true); valid = false; } else markInvalid(messageInput, false);
-            return valid;
+            const nameValid = validateField(nameInput);
+            const emailValid = validateField(emailInput);
+            const messageValid = validateField(messageInput);
+            return nameValid && emailValid && messageValid;
         }
+
+        // Повторная проверка поля при вводе и при уходе из него.
         [nameInput, emailInput, messageInput].forEach(input => {
             if (!input) return;
-            input.addEventListener('input', () => markInvalid(input, false));
+            input.addEventListener('input', () => validateField(input));
+            input.addEventListener('blur', () => validateField(input));
         });
 
                     let paperCanvas = null;
@@ -999,6 +1036,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 await playPaperRollAnimation();
                 setStatus('Бутылка брошена в море! Я отвечу, как только поймаю её.', 'is-success');
                 feedbackForm.reset();
+                [nameInput, emailInput, messageInput].forEach(input => markInvalid(input, false));
 
                 setTimeout(() => {
                     restoreForm();
