@@ -442,18 +442,21 @@
                 <label for="fbName">Имя</label>
                 <input type="text" id="fbName" name="name"
                        placeholder="Как вас величать, капитан?" required autocomplete="name">
+                <span class="field-error" id="fbNameError" aria-live="polite"></span>
             </div>
 
             <div class="bottle-field">
                 <label for="fbEmail">Email</label>
                 <input type="email" id="fbEmail" name="email"
                        placeholder="Куда прислать ответного альбатроса?" required autocomplete="email">
+                <span class="field-error" id="fbEmailError" aria-live="polite"></span>
             </div>
 
             <div class="bottle-field">
                 <label for="fbMessage">Сообщение</label>
                 <textarea id="fbMessage" name="message" rows="5" maxlength="500"
                           placeholder="Напишите ваше послание здесь..." required></textarea>
+                <span class="field-error" id="fbMessageError" aria-live="polite"></span>
             </div>
 
             <button type="submit" class="bottle-submit" id="bottleSubmit">
